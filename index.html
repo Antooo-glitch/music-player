@@ -82,7 +82,21 @@ h1{font-size:34px;line-height:1.05;margin:4px 0 16px;font-weight:700}
     <input type="text" id="plname" placeholder="New playlist name" aria-label="New playlist name" required>
     <button class="sec" type="submit">Create playlist</button>
   </form>
+  <div class="share">
+    <button class="pri" type="button" id="shareBtn">Send to phone</button>
+    <button class="sec" type="button" id="pasteBtn">Paste link</button>
+    <span class="hint">Makes a link with all your playlists. Open it on another device to load them there.</span>
+  </div>
+  <div id="shareBox" class="box" hidden></div>
+  <div id="imp" class="box" hidden></div>
 </section>
+<style>
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.share .hint{font-size:13px;color:var(--mute);flex:1 1 220px}
+.box{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.box textarea{width:100%;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical;min-height:70px}
+.box b{font-weight:600}
+</style>
 
 <style>
 .add{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
@@ -391,9 +405,67 @@ au.addEventListener('timeupdate',()=>{if(kind==='au')setTime(au.currentTime,au.d
 au.addEventListener('loadedmetadata',()=>{if(kind!=='au')return;setTime(0,au.duration);const s=playing();if(s&&s.bad){s.bad=false;render()}});
 au.addEventListener('ended',()=>{if(kind==='au')onEnded()});
 au.addEventListener('error',()=>{if(kind==='au'&&au.getAttribute('src'))markBad("Can't play this link. It may not be a direct audio file, or the site blocks it.")});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|SELECT/.test(document.activeElement.tagName)){e.preventDefault();toggle()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();toggle()}});
+
+/* ---------- share link ---------- */
+const b64u=bytes=>{let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=str=>{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function pack(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return 'z'+b64u(z)}catch(e){}}
+  return 'j'+b64u(raw);
+}
+async function unpack(str){
+  let bytes=unb64u(str.slice(1));
+  if(str[0]==='z'){
+    if(!window.DecompressionStream)throw new Error('old browser');
+    bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+$('shareBtn').addEventListener('click',async()=>{
+  const data=pls.map(p=>({n:p.name,s:p.songs.filter(x=>!x.local).map(x=>[x.url,x.name])}));
+  const skipped=pls.reduce((a,p)=>a+p.songs.filter(x=>x.local).length,0);
+  const count=data.reduce((a,p)=>a+p.s.length,0);
+  const link=location.origin+location.pathname+'#import='+await pack(data);
+  const box=$('shareBox');box.hidden=false;
+  box.innerHTML=`<div><b>Link ready</b> (${data.length} playlist(s), ${count} song(s))${skipped?`. ${skipped} song(s) added from this computer's files can't be sent.`:''}</div><textarea id="shareTxt" readonly aria-label="Share link"></textarea><div class="row"><button class="pri" type="button" id="cpy">Copy link</button>${navigator.share?'<button class="sec" type="button" id="shr">Share…</button>':''}<button class="sec" type="button" id="cls">Close</button></div><div id="shareMsg" class="hint"></div>`;
+  $('shareTxt').value=link;
+  $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('shareMsg').textContent='Copied. Paste it into WhatsApp, Telegram or email and open it on your phone.'}catch(e){$('shareTxt').select();$('shareMsg').textContent='Copy didn\'t work automatically. The link is selected: copy it yourself.'}};
+  if(navigator.share)$('shr').onclick=()=>navigator.share({title:'My playlists',url:link}).catch(()=>{});
+  $('cls').onclick=()=>{box.hidden=true};
+});
+async function checkImport(){
+  const m=location.hash.match(/^#import=(.+)$/);if(!m)return;
+  let data;
+  try{data=await unpack(m[1]);if(!Array.isArray(data))throw 0}
+  catch(e){const b=$('imp');b.hidden=false;b.textContent=e&&e.message==='old browser'?'This browser is too old to open this link. Update it, or try Chrome.':'This playlist link is broken or incomplete. Copy the whole link again.';history.replaceState(null,'',location.pathname);return}
+  const n=data.reduce((a,p)=>a+(p.s||[]).length,0),b=$('imp');b.hidden=false;
+  b.innerHTML=`<div><b>Load ${data.length} playlist(s) with ${n} song(s) from this link?</b></div><div class="hint">Add new: keeps what's here and adds anything missing. Replace: makes this device match the link exactly.</div><div class="row"><button class="pri" type="button" id="iMerge">Add new</button><button class="sec" type="button" id="iRep">Replace</button><button class="sec" type="button" id="iNo">Cancel</button></div>`;
+  const done=t=>{history.replaceState(null,'',location.pathname);b.textContent=t;save();render();setTimeout(()=>{b.hidden=true},5000)};
+  const clean=p=>({id:uid(),name:String(p.n||'Playlist'),songs:(p.s||[]).filter(x=>Array.isArray(x)&&x[0]).map(x=>({url:String(x[0]),name:String(x[1]||nameFrom(String(x[0])))}))});
+  $('iMerge').onclick=()=>{let added=0;
+    data.forEach(d=>{const c=clean(d);let t=pls.find(p=>p.name===c.name);if(!t){pls.push(c);added+=c.songs.length;return}
+      c.songs.forEach(s=>{if(!t.songs.some(x=>x.url===s.url)){t.songs.push(s);added++}})});
+    done('Done. '+added+' new song(s) added.')};
+  $('iRep').onclick=()=>{stop();pls=data.map(clean);if(!pls.length)pls=[{id:uid(),name:'My songs',songs:[]}];view=pls[0].id;done('Done. This device now matches the link.')};
+  $('iNo').onclick=()=>{history.replaceState(null,'',location.pathname);b.hidden=true};
+}
+window.addEventListener('hashchange',checkImport);
+$('pasteBtn').addEventListener('click',()=>{
+  const b=$('imp');b.hidden=false;
+  b.innerHTML=`<div><b>Paste a playlist link</b></div><textarea id="pasteTxt" aria-label="Playlist link" placeholder="Paste the link from your other device"></textarea><div class="row"><button class="pri" type="button" id="pGo">Load</button><button class="sec" type="button" id="pNo">Cancel</button></div>`;
+  $('pasteTxt').focus();
+  $('pNo').onclick=()=>{b.hidden=true};
+  $('pGo').onclick=()=>{
+    const m=$('pasteTxt').value.trim().match(/#import=([A-Za-z0-9_-]+)/);
+    if(!m){b.querySelector('div').innerHTML='<b>That isn\'t a playlist link. Use the link from "Send to phone".</b>';return}
+    history.replaceState(null,'',location.pathname+'#import='+m[1]);checkImport();
+  };
+});
 
 render();
+checkImport();
 }
 </script>
 </body>
