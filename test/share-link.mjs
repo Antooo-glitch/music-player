@@ -204,8 +204,8 @@ try {
     `file:// share box should mention the online player but was: ${fileShare.text}`,
   );
   assert(
-    /Add from this phone or computer/.test(fileShare.page),
-    'the page should offer adding a song from this phone or computer',
+    /Upload to share/.test(fileShare.page) && /Keep on this device only/.test(fileShare.page),
+    'the page should offer uploading to share and keeping a song on this device',
   );
   assert(
     /updates by itself/i.test(fileShare.page),

@@ -81,6 +81,8 @@ li button.ghost{color:var(--mute);font-size:14px;font-weight:600}
 li select{font-size:14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:150px;padding:0 6px}
 .empty{color:var(--mute);text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:14px}
 textarea{width:100%;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical;min-height:72px}
+.owner{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.owner .row{margin:0}
 @media (max-width:560px){.row .pri,.row .sec{flex:1 1 160px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -119,16 +121,20 @@ textarea{width:100%;font-size:14px;padding:12px;border:1px solid var(--line);bor
     <input type="text" id="name" placeholder="Name" autocomplete="off">
     <div class="row">
       <button class="pri" type="submit">Add link</button>
-      <button class="sec" type="button" id="pick">Add from this phone or computer</button>
+      <button class="pri" type="button" id="uploadBtn">Upload to share</button>
+      <button class="sec" type="button" id="pick">Keep on this device only</button>
     </div>
   </form>
   <input type="file" id="files" accept="audio/*" multiple hidden>
-  <p class="hint">A link plays on every device that opens your link. A song from this phone or computer stays on this device, and it is still here next time you open the page.</p>
+  <input type="file" id="uploadFiles" accept="audio/*" multiple hidden>
+  <div id="ownerBox" class="owner"></div>
+  <p class="hint" id="addHint">A YouTube, Spotify, or uploaded song plays on every device that opens your link. “Keep on this device only” stays on this phone or computer and is not put in the link.</p>
   <div id="msg" role="status"></div>
   <details>
     <summary>If a song will not play</summary>
     <p>Spotify plays the full song when you are logged in to Spotify in this browser. Otherwise it plays a short preview. Album and playlist links use Spotify's own player.</p>
     <p>YouTube will not play a video here when its owner has turned off playback on other sites.</p>
+    <p>Uploaded songs need the internet. Each file can be up to 50 MB. Free storage is about 1 GB in total.</p>
   </details>
 </section>
 
@@ -163,14 +169,20 @@ textarea{width:100%;font-size:14px;padding:12px;border:1px solid var(--line);bor
 </main>
 
 <audio id="au" preload="metadata"></audio>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const au=$('au'),KEY='mp-playlists-v2';
 const PUBLIC_PLAYER='https://antooo-glitch.github.io/music-player/';
+const SB_URL='https://apjhusnxspxzliorutwp.supabase.co';
+const SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFwamh1c254c3B4emxpb3J1dHdwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTEyNTQsImV4cCI6MjExMjgyNzI1NH0.v__kUouHO9EotWgUdRxPqbB_nMsWw4qq7FOZbFKlYwM';
+const OWNER_EMAIL='budiantosetiawann@gmail.com';
+const SONGS_BUCKET='songs';
+const MAX_UPLOAD=50*1024*1024;
+const sb=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const uid=()=>Math.random().toString(36).slice(2,9);
-let pls=[],view=null,playPl=null,idx=-1,shuffle=false,repeat='off',seeking=false,kind=null,isPlaying=false,dur=0;
+let pls=[],view=null,playPl=null,idx=-1,shuffle=false,repeat='off',seeking=false,kind=null,isPlaying=false,dur=0,ownerSession=null;
 
 function ytId(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,'');
   if(h==='youtu.be')return x.pathname.slice(1).split('/')[0]||null;
@@ -350,11 +362,55 @@ function ask(text,yes){
   c.innerHTML=`<span style="flex:1 1 200px;align-self:center">${esc(text)}</span><button class="pri" type="button" id="cy">Yes</button><button class="sec" type="button" id="cn">Cancel</button>`;
   $('cy').onclick=()=>{c.hidden=true;yes()};$('cn').onclick=()=>{c.hidden=true};
 }
+function hostedPath(url){
+  if(!url)return null;
+  const marker='/storage/v1/object/public/'+SONGS_BUCKET+'/';
+  const i=String(url).indexOf(marker);
+  if(i<0)return null;
+  return decodeURIComponent(String(url).slice(i+marker.length).split('?')[0]);
+}
+function safeFileName(name){
+  return String(name||'song').replace(/[^\w.\- ()']/g,'_').replace(/\s+/g,' ').trim().slice(0,80)||'song';
+}
 function forgetSong(song){
-  if(!song||!song.fileId)return;
-  if(pls.some(p=>p.songs.some(s=>s.fileId===song.fileId)))return;
-  if(song.url&&song.url.startsWith('blob:'))URL.revokeObjectURL(song.url);
-  idbDel(song.fileId).catch(()=>{});
+  if(!song)return;
+  if(song.fileId){
+    if(pls.some(p=>p.songs.some(s=>s.fileId===song.fileId)))return;
+    if(song.url&&song.url.startsWith('blob:'))URL.revokeObjectURL(song.url);
+    idbDel(song.fileId).catch(()=>{});
+  }
+  const path=hostedPath(song.url);
+  if(path&&isOwner()){
+    if(pls.some(p=>p.songs.some(s=>s.url===song.url)))return;
+    sb.storage.from(SONGS_BUCKET).remove([path]).catch(()=>{});
+  }
+}
+function isOwner(){
+  const email=ownerSession&&ownerSession.user&&ownerSession.user.email;
+  return !!(email&&email.toLowerCase()===OWNER_EMAIL);
+}
+function renderOwner(){
+  const box=$('ownerBox');
+  if(!box)return;
+  if(isOwner()){
+    box.innerHTML=`<div><b>Owner signed in.</b> Uploaded songs go into Your link and play on any device.</div><div class="row"><button class="sec" type="button" id="signOut">Sign out</button></div>`;
+    $('signOut').onclick=async()=>{await sb.auth.signOut();ownerSession=null;renderOwner();msg('Signed out.')};
+    return;
+  }
+  box.innerHTML=`<div><b>Owner sign in</b> to upload songs that play on every device. Only ${esc(OWNER_EMAIL)} can upload or delete files.</div>
+    <label for="ownerPass">Password</label>
+    <input type="password" id="ownerPass" autocomplete="current-password" placeholder="Owner password">
+    <div class="row"><button class="pri" type="button" id="signIn">Sign in</button></div>
+    <div class="hint" id="ownerMsg"></div>`;
+  $('signIn').onclick=async()=>{
+    const password=$('ownerPass').value;
+    const note=$('ownerMsg');
+    if(!password){note.textContent='Enter the owner password.';return}
+    note.textContent='Signing in…';
+    const {data,error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password});
+    if(error){note.textContent=error.message||'Sign in failed.';return}
+    ownerSession=data.session;renderOwner();msg('Signed in. You can upload songs to share.');
+  };
 }
 
 $('plform').addEventListener('submit',e=>{
@@ -402,6 +458,14 @@ $('form').addEventListener('submit',e=>{
   if(!playing())load(view,v.songs.length-1);else render();
 });
 $('pick').addEventListener('click',()=>$('files').click());
+$('uploadBtn').addEventListener('click',()=>{
+  if(!isOwner()){
+    msg('Sign in as the owner below, then tap Upload to share.',true);
+    $('ownerBox').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  $('uploadFiles').click();
+});
 $('files').addEventListener('change',async e=>{
   const files=[...e.target.files];
   e.target.value='';
@@ -422,9 +486,36 @@ $('files').addEventListener('change',async e=>{
     }
   }
   const n=kept+temp;
-  msg('Added '+words(n,'song')+' to '+v.name+'.'+(temp?' This browser could not keep '+words(temp,'song')+' for next time.':'')+' Songs from this device stay here. They are not in the link.');
+  msg('Added '+words(n,'song')+' to '+v.name+'.'+(temp?' This browser could not keep '+words(temp,'song')+' for next time.':'')+' These stay on this device only. They are not in the link.');
   save();
   if(!playing())load(view,v.songs.length-n);else render();
+});
+$('uploadFiles').addEventListener('change',async e=>{
+  const files=[...e.target.files];
+  e.target.value='';
+  if(!files.length)return;
+  if(!isOwner())return msg('Sign in as the owner to upload.',true);
+  const v=P(view);
+  let ok=0,fail=0;
+  msg('Uploading…');
+  for(const file of files){
+    if(file.size>MAX_UPLOAD){fail++;continue}
+    const base=safeFileName(file.name.replace(/\.[^.]+$/,'')||'Song');
+    const ext=(file.name.match(/\.[a-z0-9]{1,5}$/i)||['.mp3'])[0].toLowerCase();
+    const path=uid()+'/'+safeFileName(base+ext);
+    const contentType=file.type||'audio/mpeg';
+    const {error}=await sb.storage.from(SONGS_BUCKET).upload(path,file,{contentType,upsert:false});
+    if(error){fail++;continue}
+    const {data}=sb.storage.from(SONGS_BUCKET).getPublicUrl(path);
+    v.songs.push({url:data.publicUrl,name:base,auto:false});
+    ok++;
+  }
+  const bits=[];
+  if(ok)bits.push('Uploaded '+words(ok,'song')+' to '+v.name+'. They are in Your link.');
+  if(fail)bits.push(words(fail,'file')+' could not be uploaded (max 50 MB each, audio only).');
+  msg(bits.join(' ')||'Nothing uploaded.',!ok);
+  save();
+  if(ok&&!playing())load(view,v.songs.length-ok);else render();
 });
 $('ol').addEventListener('change',e=>{
   const s=e.target.closest('[data-cp]');if(!s||!s.value)return;
@@ -561,10 +652,19 @@ async function hydrate(){
   render();
 }
 
+async function initOwner(){
+  try{
+    const {data}=await sb.auth.getSession();
+    ownerSession=data.session||null;
+  }catch(e){ownerSession=null}
+  renderOwner();
+  sb.auth.onAuthStateChange((_e,session)=>{ownerSession=session;renderOwner()});
+}
 render();
 refreshShare();
 hydrate();
 checkImport();
+initOwner();
 }
 </script>
 </body>
