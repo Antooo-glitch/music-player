@@ -10,39 +10,78 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#121014);--card:light-dark(#fff,#1d1a21);--ink:light-dark(#1a1720,#f1edf5);--mute:light-dark(#6b6575,#a49cae);--line:light-dark(#e3ddd5,#2e2935);--acc:#ff4f6d;--acc2:#ffb347}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;border-radius:10px;min-height:44px;min-width:44px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:34px;line-height:1.05;margin:4px 0 16px;font-weight:700}
-.now{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
-.disc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#1a1720 10% 30%,#2b2533 31% 60%,#1a1720 61%);box-shadow:0 10px 30px #0004;justify-self:center}
+button{cursor:pointer;border:0;background:none;border-radius:12px;min-height:44px;min-width:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:34px;line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:20px;margin:0 0 8px;font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.lead{margin:0 0 18px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px;display:grid;gap:10px}
+.now{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:24px;padding:22px;display:grid;gap:14px;margin-top:0}
+.disc{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#1a1720 10% 30%,#2b2533 31% 60%,#1a1720 61%);box-shadow:0 10px 30px #0004;justify-self:center}
 .disc.spin{animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #media{display:grid;gap:8px}
 #ytwrap{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000}
 #ytwrap iframe{width:100%;height:100%;border:0;display:block}
 #spwrap iframe{border-radius:12px;display:block}
-#warn{font-size:13px;background:#0003;border-radius:10px;padding:8px 12px}
-#title{font-size:22px;font-weight:600;text-align:center;overflow-wrap:anywhere}
-#src{font-size:13px;opacity:.85;text-align:center;overflow-wrap:anywhere}
+#warn{font-size:14px;background:#0003;border-radius:12px;padding:10px 12px}
+#title{font-size:22px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+#src{font-size:14px;opacity:.9;text-align:center;overflow-wrap:anywhere}
 .seek{display:flex;align-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
 .now input[type=range]{flex:1;accent-color:#fff;height:28px}
 .ctl{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 .ctl button{color:#fff;font-size:15px;padding:0 12px}
 .ctl button.on{background:#fff3}
-#play{background:#fff;color:var(--acc);font-size:20px;width:64px;height:64px;border-radius:50%}
-.vol{display:flex;align-items:center;gap:8px;font-size:13px;max-width:320px;margin:0 auto;width:100%;flex-wrap:wrap;justify-content:center}
-#vnote{font-size:12px;opacity:.85;width:100%;text-align:center}
+#play{background:#fff;color:var(--acc);font-size:22px;width:68px;height:68px;border-radius:50%}
+.vol{display:flex;align-items:center;gap:8px;font-size:14px;max-width:320px;margin:0 auto;width:100%}
+#vnote{font-size:13px;opacity:.9;width:100%;text-align:center}
+label{font-size:14px;font-weight:600}
+.opt{font-weight:400;color:var(--mute)}
+input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+form{display:grid;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1 1 200px;width:auto}
+.pri{background:var(--acc);color:#fff;padding:0 18px;font-weight:700}
+.sec{border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600}
+.now .sec{background:transparent;color:#fff;border-color:#fff6}
+.small{font-size:14px;color:var(--mute);font-weight:600;padding:0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.hint b,.card b{font-weight:700}
+#msg{font-size:15px;min-height:1.4em}
+#msg.err{color:var(--acc)}
+details{color:var(--mute);font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;border:1px solid var(--line);background:var(--bg);padding:0 16px;border-radius:999px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{opacity:.7;margin-left:6px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 8px;flex-wrap:wrap}
+li.cur{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+li .t{flex:1 1 180px;text-align:left;padding:8px;min-height:44px}
+li .n{font-weight:700;overflow-wrap:anywhere}
+li .u{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+li .k{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;color:#fff;vertical-align:1px}
+.k.yt{background:#e62117}.k.sp{background:#1db954}.k.au{background:#6b6575}
+li .bad{color:var(--acc);font-size:13px}
+li button.ghost{color:var(--mute);font-size:14px;font-weight:600}
+li select{font-size:14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:150px;padding:0 6px}
+.empty{color:var(--mute);text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:14px}
+textarea{width:100%;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical;min-height:72px}
+@media (max-width:560px){.row .pri,.row .sec{flex:1 1 160px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<div class="wrap">
+</head>
+<body>
+<main class="wrap">
 <h1>Music player</h1>
+<p class="lead">Add a song, then open your link on any phone or computer.</p>
+
 <section class="now" aria-label="Now playing">
   <div class="disc" id="disc"></div>
   <div id="media" hidden>
@@ -50,100 +89,70 @@ h1{font-size:34px;line-height:1.05;margin:4px 0 16px;font-weight:700}
     <div id="spwrap" hidden><div id="sp"></div></div>
     <div id="warn" hidden></div>
   </div>
-  <div><div id="title">Nothing playing</div><div id="src">Add a song link below</div></div>
+  <div><div id="title">Nothing playing</div><div id="src">Add a song below</div></div>
   <div class="seek"><span id="cur">0:00</span><input type="range" id="bar" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
   <div class="ctl">
-    <button id="shuf" aria-label="Shuffle">Shuffle</button>
-    <button id="prev" aria-label="Previous">⏮</button>
-    <button id="play" aria-label="Play">▶</button>
-    <button id="next" aria-label="Next">⏭</button>
-    <button id="rep" aria-label="Repeat">Repeat: off</button>
+    <button id="shuf" type="button" aria-label="Shuffle">Shuffle</button>
+    <button id="prev" type="button" aria-label="Previous">Previous</button>
+    <button id="play" type="button" aria-label="Play">▶</button>
+    <button id="next" type="button" aria-label="Next">Next</button>
+    <button id="rep" type="button" aria-label="Repeat">Repeat: off</button>
   </div>
-  <div class="vol"><span>Vol</span><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"><span id="vnote" hidden>Spotify doesn't let other apps change its volume. Use your device volume.</span></div>
+  <div class="vol"><span>Volume</span><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"></div>
+  <div id="vnote" hidden>Spotify keeps its own volume. Use your device volume.</div>
 </section>
 
-<style>
-.pls{margin-top:20px}
-.pls h2,.list h2{font-size:20px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.tab{flex:none;border:1px solid var(--line);background:var(--card);padding:0 16px;border-radius:999px;white-space:nowrap}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab small{opacity:.7;margin-left:6px}
-.newpl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.newpl input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.pri{background:var(--acc);color:#fff;padding:0 18px;font-weight:600}
-.sec{border:1px solid var(--line);padding:0 14px}
-.small{font-size:14px;color:var(--mute);font-weight:400;padding:0 10px}
-</style>
-<section class="pls">
-  <h2>Playlists</h2>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <form class="newpl" id="plform">
-    <input type="text" id="plname" placeholder="New playlist name" aria-label="New playlist name" required>
-    <button class="sec" type="submit">Create playlist</button>
+<section class="card" aria-labelledby="addHead">
+  <h2 id="addHead">Add a song</h2>
+  <form id="form">
+    <label for="url">Link <span class="opt">YouTube, Spotify, or a song file</span></label>
+    <input type="text" inputmode="url" autocomplete="off" id="url" placeholder="Paste a link" required>
+    <label for="name">Song name <span class="opt">(optional)</span></label>
+    <input type="text" id="name" placeholder="Name" autocomplete="off">
+    <div class="row">
+      <button class="pri" type="submit">Add link</button>
+      <button class="sec" type="button" id="pick">Add from this phone or computer</button>
+    </div>
   </form>
-  <div class="share">
-    <button class="pri" type="button" id="shareBtn">Send to phone</button>
-    <button class="sec" type="button" id="pasteBtn">Paste link</button>
-    <span class="hint">Makes a link with all your playlists. Open it on another device to load them there.</span>
-  </div>
-  <div id="shareBox" class="box" hidden></div>
-  <div id="imp" class="box" hidden></div>
-</section>
-<style>
-.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.share .hint{font-size:13px;color:var(--mute);flex:1 1 220px}
-.box{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
-.box textarea{width:100%;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical;min-height:70px}
-.box b{font-weight:600}
-</style>
-
-<style>
-.add{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
-.add label{font-size:14px;color:var(--mute)}
-.add label b{color:var(--ink)}
-.add input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1 1 220px}
-#msg{font-size:14px;min-height:1.4em}
-#msg.err{color:var(--acc)}
-.hint{font-size:13px;color:var(--mute);margin:0}
-.hint b{color:var(--ink);font-weight:600}
-</style>
-<form class="add" id="form">
-  <label for="url">Add to <b id="addto">My songs</b>: paste a YouTube link, a Spotify link, or a direct audio file link (.mp3 etc.)</label>
-  <input type="text" inputmode="url" autocomplete="off" id="url" placeholder="https://youtu.be/…  or  https://open.spotify.com/track/…" required>
-  <div class="row">
-    <input type="text" id="name" placeholder="Song name (optional)" aria-label="Song name">
-    <button class="pri" type="submit">Add</button>
-    <button class="sec" type="button" id="pick">Add files from computer</button>
-    <input type="file" id="files" accept="audio/*" multiple hidden>
-  </div>
+  <input type="file" id="files" accept="audio/*" multiple hidden>
+  <p class="hint">A link plays on every device that opens your link. A song from this phone or computer stays on this device, and it is still here next time you open the page.</p>
   <div id="msg" role="status"></div>
-  <p class="hint"><b>Spotify:</b> full songs play only if you're logged in to Spotify in this same browser (open open.spotify.com and log in first). If you're not, Spotify plays a 30-second preview. Spotify album and playlist links play as one item using Spotify's own player.<br><b>YouTube:</b> a video won't play here if its owner has turned off playing it on other sites.</p>
-</form>
+  <details>
+    <summary>If a song will not play</summary>
+    <p>Spotify plays the full song when you are logged in to Spotify in this browser. Otherwise it plays a short preview. Album and playlist links use Spotify's own player.</p>
+    <p>YouTube will not play a video here when its owner has turned off playback on other sites.</p>
+  </details>
+</section>
 
-<style>
-.list{margin-top:20px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-li{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 14px;flex-wrap:wrap}
-li.cur{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
-li .t{flex:1 1 180px;cursor:pointer;padding:8px 0}
-li .n{font-weight:600;overflow-wrap:anywhere}
-li .u{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-li .k{font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin-right:6px;color:#fff;vertical-align:1px}
-.k.yt{background:#e62117}.k.sp{background:#1db954}.k.au{background:#6b6575}
-li .bad{color:var(--acc);font-size:13px}
-li button{color:var(--mute);font-size:15px}
-li select{font-size:14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-width:150px;padding:0 6px}
-.empty{color:var(--mute);text-align:center;padding:24px;border:1px dashed var(--line);display:block}
-</style>
-<section class="list">
-  <h2><span id="plhead">My songs</span><span><button class="small" id="ren" type="button">Rename</button><button class="small" id="clear" type="button">Clear songs</button><button class="small" id="del" type="button">Delete playlist</button></span></h2>
-  <div id="confirm" class="row" hidden style="margin-bottom:8px"></div>
+<section class="card" aria-labelledby="linkHead">
+  <h2 id="linkHead">Your link</h2>
+  <p class="hint">This link updates by itself when you add or remove songs. Open it on any device to play them.</p>
+  <div id="shareBox" class="hint" aria-live="polite"></div>
+  <textarea id="shareTxt" readonly aria-label="Share link"></textarea>
+  <div class="row">
+    <button class="pri" type="button" id="shareBtn">Copy link</button>
+    <button class="sec" type="button" id="shr" hidden>Share…</button>
+    <button class="sec" type="button" id="pasteBtn">I have a link</button>
+  </div>
+  <div id="shareMsg" class="hint" role="status"></div>
+  <div id="imp" hidden></div>
+</section>
+
+<section class="card" aria-labelledby="listHead">
+  <div class="head">
+    <h2 id="listHead">Songs</h2>
+    <span><button class="small" id="ren" type="button">Rename</button><button class="small" id="clear" type="button">Remove all</button><button class="small" id="del" type="button">Delete playlist</button></span>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <form class="row" id="plform">
+    <input type="text" id="plname" placeholder="New playlist name" aria-label="New playlist name" required>
+    <button class="sec" type="submit">New playlist</button>
+  </form>
+  <div id="confirm" class="row" hidden></div>
+  <p class="hint">Adding to <b id="addto">My songs</b>.</p>
   <ol id="ol"></ol>
 </section>
-</div>
+</main>
 
 <audio id="au" preload="metadata"></audio>
 
@@ -151,10 +160,10 @@ li select{font-size:14px;min-height:44px;border:1px solid var(--line);border-rad
 {
 const $=id=>document.getElementById(id);
 const au=$('au'),KEY='mp-playlists-v2';
+const PUBLIC_PLAYER='https://antooo-glitch.github.io/music-player/';
 const uid=()=>Math.random().toString(36).slice(2,9);
 let pls=[],view=null,playPl=null,idx=-1,shuffle=false,repeat='off',seeking=false,kind=null,isPlaying=false,dur=0;
 
-/* ---------- link parsing ---------- */
 function ytId(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,'');
   if(h==='youtu.be')return x.pathname.slice(1).split('/')[0]||null;
   if(h==='youtube.com'||h==='youtube-nocookie.com'){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/^\/(shorts|embed|live|v)\/([\w-]{6,})/);if(m)return m[2]}}catch(e){}return null}
@@ -162,33 +171,58 @@ function spUri(u){if(/^spotify:(track|episode|album|playlist|show|artist):[A-Za-
   try{const x=new URL(u);if(x.hostname!=='open.spotify.com')return null;const m=x.pathname.match(/\/(track|episode|album|playlist|show|artist)\/([A-Za-z0-9]+)/);if(m)return 'spotify:'+m[1]+':'+m[2]}catch(e){}return null}
 const kindOf=s=>s.local?'au':ytId(s.url)?'yt':spUri(s.url)?'sp':'au';
 const KL={yt:'YouTube',sp:'Spotify',au:'Audio'};
+const words=(n,w)=>n+' '+w+(n===1?'':'s');
 
-/* ---------- storage ---------- */
+const dbReady=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('mp-files-v1',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+});
+function idbDo(mode,run){
+  return dbReady.then(db=>new Promise((resolve,reject)=>{
+    const req=run(db.transaction('files',mode).objectStore('files'));
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  }));
+}
+const idbPut=(id,blob)=>idbDo('readwrite',s=>s.put(blob,id));
+const idbGet=id=>idbDo('readonly',s=>s.get(id));
+const idbDel=id=>idbDo('readwrite',s=>s.delete(id));
+const idbKeys=()=>idbDo('readonly',s=>s.getAllKeys());
+
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||'{}');
-  pls=(s.pls||[]).map(p=>({id:p.id||uid(),name:p.name||'Playlist',songs:(p.songs||[]).filter(x=>x&&x.url)}));
+  pls=(s.pls||[]).map(p=>({id:p.id||uid(),name:p.name||'Playlist',songs:(p.songs||[]).filter(x=>x&&(x.url||x.fileId)).map(x=>({url:x.url,name:x.name||'Song',auto:!!x.auto,local:!!x.local||!!x.fileId,fileId:x.fileId}))}));
   au.volume=(s.vol??80)/100;$('vol').value=s.vol??80;view=s.view;
 }catch(e){au.volume=.8}
 if(!pls.length)pls=[{id:uid(),name:'My songs',songs:[]}];
 if(!pls.some(p=>p.id===view))view=pls[0].id;
 const P=id=>pls.find(p=>p.id===id);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({view,vol:+$('vol').value,pls:pls.map(p=>({id:p.id,name:p.name,songs:p.songs.filter(x=>!x.local).map(({url,name,auto})=>({url,name,auto}))}))}))}catch(e){}};
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify({view,vol:+$('vol').value,pls:pls.map(p=>({id:p.id,name:p.name,songs:p.songs.filter(s=>(s.url&&!s.local)||s.fileId).map(s=>s.fileId?{name:s.name,local:true,fileId:s.fileId}:{url:s.url,name:s.name,auto:!!s.auto})}))}))}catch(e){}
+}
+let shareTimer;
+function save(){persist();clearTimeout(shareTimer);shareTimer=setTimeout(refreshShare,40)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>!isFinite(t)||t<0?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const nameFrom=u=>{if(ytId(u))return 'YouTube video';const sp=spUri(u);if(sp)return 'Spotify '+sp.split(':')[1];try{const p=decodeURIComponent(new URL(u).pathname.split('/').pop()||'');return p.replace(/\.[a-z0-9]{2,5}$/i,'')||new URL(u).hostname}catch(e){return u}};
 const msg=(t,err)=>{$('msg').textContent=t;$('msg').className=err?'err':''};
 const playing=()=>{const p=P(playPl);return p&&p.songs[idx]};
 
-/* ---------- render ---------- */
 function render(){
   const v=P(view);
-  $('tabs').innerHTML=pls.map(p=>`<button class="tab${p.id===view?' on':''}" role="tab" aria-selected="${p.id===view}" data-pl="${p.id}">${p.id===playPl&&isPlaying?'♪ ':''}${esc(p.name)}<small>${p.songs.length}</small></button>`).join('');
-  $('plhead').textContent=v.name;$('addto').textContent=v.name;
+  $('tabs').innerHTML=pls.map(p=>`<button class="tab${p.id===view?' on':''}" type="button" role="tab" aria-selected="${p.id===view}" data-pl="${p.id}">${p.id===playPl&&isPlaying?'♪ ':''}${esc(p.name)}<small>${p.songs.length}</small></button>`).join('');
+  $('addto').textContent=v.name;
   const others=pls.filter(p=>p.id!==view);
-  $('ol').innerHTML=v.songs.length?v.songs.map((s,i)=>{const k=kindOf(s);return `<li class="${view===playPl&&i===idx?'cur':''}"><div class="t" data-i="${i}"><div class="n"><span class="k ${k}">${KL[k]}</span>${esc(s.name)}</div><div class="u">${s.local?'File on this computer (not saved after closing)':esc(s.url)}</div>${s.bad?`<div class="bad">${esc(s.bad)}</div>`:''}</div>${others.length?`<select data-cp="${i}" aria-label="Add to another playlist"><option value="">Add to…</option>${others.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select>`:''}<button data-up="${i}" aria-label="Move up">↑</button><button data-dn="${i}" aria-label="Move down">↓</button><button data-rm="${i}" aria-label="Remove">✕</button></li>`}).join(''):'<li class="empty">No songs in this playlist yet. Paste a link above.</li>';
+  $('ol').innerHTML=v.songs.length?v.songs.map((s,i)=>{
+    const k=kindOf(s);
+    const where=s.local?(s.missing?'Missing on this device. Add the file again.':'Only on this device'):esc(s.url||'');
+    return `<li class="${view===playPl&&i===idx?'cur':''}"><button class="t" type="button" data-i="${i}"><div class="n"><span class="k ${k}">${KL[k]}</span>${esc(s.name)}</div><div class="u">${where}</div>${s.bad?`<div class="bad">${esc(s.bad)}</div>`:''}</button>${others.length?`<select data-cp="${i}" aria-label="Add to another playlist"><option value="">Add to…</option>${others.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select>`:''}<button class="ghost" type="button" data-up="${i}" aria-label="Move up">Up</button><button class="ghost" type="button" data-dn="${i}" aria-label="Move down">Down</button><button class="ghost" type="button" data-rm="${i}" aria-label="Remove">Remove</button></li>`;
+  }).join(''):'<li class="empty">Nothing here yet. Add a link, or choose a song from this phone or computer.</li>';
   const s=playing();
   $('title').textContent=s?s.name:'Nothing playing';
-  $('src').textContent=s?(P(playPl).name+' · '+(s.local?'local file':KL[kindOf(s)])):'Add a song link below';
+  $('src').textContent=s?(P(playPl).name+' · '+(s.local?'On this device':KL[kindOf(s)])):'Add a song below';
   $('del').hidden=pls.length<2;
 }
 function setPlaying(b){
@@ -201,9 +235,8 @@ function setTime(c,d){
   $('cur').textContent=fmt(c);$('dur').textContent=fmt(dur);
   if(!seeking&&dur>0)$('bar').value=Math.min(1000,c/dur*1000);
 }
-function markBad(text){const s=playing();if(!s)return;s.bad=text;render();msg('"'+s.name+'": '+text,true)}
+function markBad(text){const s=playing();if(!s)return;s.bad=text;render();msg(s.name+': '+text,true)}
 
-/* ---------- YouTube engine ---------- */
 const yt={p:null,ready:false,q:null,timer:null};
 function ytLoad(id){
   yt.q=id;
@@ -225,13 +258,12 @@ function mkYT(){
       else if(e.data===2)setPlaying(false);
       else if(e.data===0){setPlaying(false);onEnded()}
     },
-    onError:e=>{if(kind!=='yt')return;markBad(e.data===101||e.data===150?"The video's owner doesn't allow it to play on other sites.":e.data===100?'This video was removed or is private.':e.data===153?'YouTube refused to play it here (Error 153). See the note under the player.':'YouTube could not play this video (error '+e.data+').')}
+    onError:e=>{if(kind!=='yt')return;markBad(e.data===101||e.data===150?"The video's owner doesn't allow it to play on other sites.":e.data===100?'This video was removed or is private.':e.data===153?'YouTube refused to play it here. Open the online player instead of the file on your computer.':'YouTube could not play this video.')}
   }});
   clearInterval(yt.timer);
   yt.timer=setInterval(()=>{if(kind==='yt'&&yt.ready&&yt.p.getCurrentTime)setTime(yt.p.getCurrentTime(),yt.p.getDuration())},500);
 }
 
-/* ---------- Spotify engine ---------- */
 const sp={c:null,loading:false,q:null,want:false,last:{isPaused:true,position:0}};
 function spLoad(uri){
   sp.q=uri;sp.want=true;sp.last={isPaused:true,position:0};
@@ -256,7 +288,6 @@ function spLoad(uri){
   document.body.appendChild(s);
 }
 
-/* ---------- unified controls ---------- */
 function pauseAll(){
   au.pause();
   if(yt.p&&yt.ready&&yt.p.pauseVideo)yt.p.pauseVideo();
@@ -268,13 +299,14 @@ function show(k){
   $('vnote').hidden=k!=='sp';
   const w=$('warn');
   w.hidden=!(k==='yt'&&location.protocol==='file:');
-  w.textContent='If YouTube shows "Error 153", this page was opened straight from a file. YouTube needs the page to come from a web address, so it may refuse to play here.';
+  w.textContent='YouTube often will not play when this page is opened from a file. Use your link, which opens the online player.';
 }
 function load(plId,i){
   const p=P(plId);if(!p||i<0||i>=p.songs.length)return;
   pauseAll();setPlaying(false);
   playPl=plId;idx=i;dur=0;setTime(0,0);
   const s=p.songs[i];kind=kindOf(s);show(kind);render();
+  if(s.local&&!s.url){markBad(s.missing?'This song is missing on this device. Add the file again.':'This song is still loading.');return}
   if(kind==='au'){au.src=s.url;au.play().catch(()=>{})}
   else if(kind==='yt')ytLoad(ytId(s.url));
   else spLoad(spUri(s.url));
@@ -294,7 +326,7 @@ function step(d){
   const n0=p.songs.length;
   if(shuffle&&n0>1){let n;do n=Math.floor(Math.random()*n0);while(n===idx);return load(playPl,n)}
   let n=idx+d;
-  if(n>=n0){if(repeat==='all')n=0;else{pauseAll();return}}
+  if(n>=n0){if(repeat==='all')n=0;else{pauseAll();setPlaying(false);return}}
   if(n<0)n=repeat==='all'?n0-1:0;
   load(playPl,n);
 }
@@ -310,8 +342,13 @@ function ask(text,yes){
   c.innerHTML=`<span style="flex:1 1 200px;align-self:center">${esc(text)}</span><button class="pri" type="button" id="cy">Yes</button><button class="sec" type="button" id="cn">Cancel</button>`;
   $('cy').onclick=()=>{c.hidden=true;yes()};$('cn').onclick=()=>{c.hidden=true};
 }
+function forgetSong(song){
+  if(!song||!song.fileId)return;
+  if(pls.some(p=>p.songs.some(s=>s.fileId===song.fileId)))return;
+  if(song.url&&song.url.startsWith('blob:'))URL.revokeObjectURL(song.url);
+  idbDel(song.fileId).catch(()=>{});
+}
 
-/* ---------- playlists ---------- */
 $('plform').addEventListener('submit',e=>{
   e.preventDefault();const n=$('plname').value.trim();if(!n)return;
   const p={id:uid(),name:n,songs:[]};pls.push(p);view=p.id;$('plname').value='';save();render();$('url').focus();
@@ -319,51 +356,72 @@ $('plform').addEventListener('submit',e=>{
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;view=b.dataset.pl;$('confirm').hidden=true;save();render()});
 $('ren').addEventListener('click',()=>{
   const c=$('confirm'),v=P(view);c.hidden=false;
-  c.innerHTML=`<input type="text" id="rn" aria-label="Playlist name" style="flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><button class="pri" type="button" id="cy">Save</button><button class="sec" type="button" id="cn">Cancel</button>`;
+  c.innerHTML=`<input type="text" id="rn" aria-label="Playlist name" style="flex:1 1 200px"><button class="pri" type="button" id="cy">Save</button><button class="sec" type="button" id="cn">Cancel</button>`;
   $('rn').value=v.name;$('rn').focus();
   const ok=()=>{const n=$('rn').value.trim();if(n){v.name=n;save();render()}c.hidden=true};
   $('cy').onclick=ok;$('rn').onkeydown=e=>{if(e.key==='Enter')ok()};$('cn').onclick=()=>{c.hidden=true};
 });
 $('del').addEventListener('click',()=>{
   const v=P(view);
-  ask(`Delete the playlist "${v.name}" and its ${v.songs.length} song(s)?`,()=>{
+  ask('Delete the playlist "'+v.name+'"?',()=>{
     if(playPl===v.id)stop();
-    pls=pls.filter(p=>p.id!==v.id);view=pls[0].id;save();render();
+    const gone=v.songs.slice();
+    pls=pls.filter(p=>p.id!==v.id);view=pls[0].id;gone.forEach(forgetSong);save();render();
   });
 });
 $('clear').addEventListener('click',()=>{
   const v=P(view);if(!v.songs.length)return;
-  ask(`Remove all songs from "${v.name}"?`,()=>{if(playPl===v.id)stop();v.songs=[];save();render()});
+  ask('Remove all songs from "'+v.name+'"?',()=>{
+    if(playPl===v.id)stop();
+    const gone=v.songs.splice(0);gone.forEach(forgetSong);save();render();
+  });
 });
 
-/* ---------- adding songs ---------- */
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   let url=$('url').value.trim();if(!url)return;
-  if(/^(spotify\.link|spotify\.app\.link)|\/\/(spotify\.link|spotify\.app\.link)/i.test(url))return msg('That is a Spotify short link. Open it, then copy the full open.spotify.com address and paste that.',true);
-  if(/music\.apple\.com|soundcloud\.com/i.test(url))return msg('Apple Music and SoundCloud links are not supported. Use a YouTube or Spotify link instead.',true);
+  if(/^(spotify\.link|spotify\.app\.link)|\/\/(spotify\.link|spotify\.app\.link)/i.test(url))return msg('That is a short Spotify link. Open it, then copy the full open.spotify.com address.',true);
+  if(/music\.apple\.com|soundcloud\.com/i.test(url))return msg('Apple Music and SoundCloud links are not supported. Use a YouTube or Spotify link.',true);
   if(!ytId(url)&&!spUri(url)){
     if(!/^https?:\/\//i.test(url))url='https://'+url;
     try{new URL(url)}catch(x){return msg("That doesn't look like a link.",true)}
     if(/youtube\.com|youtu\.be/i.test(url))return msg("That YouTube link doesn't point to one video. Open the video and copy its address.",true);
-    if(/spotify\.com/i.test(url))return msg('Use a Spotify link to a song, album, playlist or podcast episode.',true);
+    if(/spotify\.com/i.test(url))return msg('Use a Spotify link to a song, album, playlist, or episode.',true);
   }
   const v=P(view),nm=$('name').value.trim();
   v.songs.push({url,name:nm||nameFrom(url),auto:!nm});
-  $('url').value='';$('name').value='';msg('Added to '+v.name+'.');save();
+  $('url').value='';$('name').value='';msg('Added to '+v.name+'. Your link is updated.');save();
   if(!playing())load(view,v.songs.length-1);else render();
 });
 $('pick').addEventListener('click',()=>$('files').click());
-$('files').addEventListener('change',e=>{
-  const f=[...e.target.files],v=P(view);
-  f.forEach(x=>v.songs.push({url:URL.createObjectURL(x),name:x.name.replace(/\.[^.]+$/,''),local:true}));
-  msg(f.length+' file(s) added to '+v.name+'.');e.target.value='';
-  if(!playing())load(view,v.songs.length-f.length);else render();
+$('files').addEventListener('change',async e=>{
+  const files=[...e.target.files];
+  e.target.value='';
+  if(!files.length)return;
+  const v=P(view);
+  let kept=0,temp=0;
+  for(const file of files){
+    const name=file.name.replace(/\.[^.]+$/,'')||'Song';
+    const url=URL.createObjectURL(file);
+    try{
+      const fileId=uid();
+      await idbPut(fileId,file);
+      v.songs.push({name,local:true,fileId,url});
+      kept++;
+    }catch(err){
+      v.songs.push({name,local:true,url});
+      temp++;
+    }
+  }
+  const n=kept+temp;
+  msg('Added '+words(n,'song')+' to '+v.name+'.'+(temp?' This browser could not keep '+words(temp,'song')+' for next time.':'')+' Songs from this device stay here. They are not in the link.');
+  save();
+  if(!playing())load(view,v.songs.length-n);else render();
 });
 $('ol').addEventListener('change',e=>{
   const s=e.target.closest('[data-cp]');if(!s||!s.value)return;
   const song=P(view).songs[+s.dataset.cp],to=P(s.value);
-  to.songs.push({url:song.url,name:song.name,auto:song.auto,local:song.local});
+  to.songs.push({url:song.url,name:song.name,auto:song.auto,local:song.local,fileId:song.fileId});
   msg('Added "'+song.name+'" to '+to.name+'.');save();render();
 });
 $('ol').addEventListener('click',e=>{
@@ -372,8 +430,9 @@ $('ol').addEventListener('click',e=>{
   if(d.i!==undefined)return load(view,+d.i);
   const i=+(d.up??d.dn??d.rm);
   if(d.rm!==undefined){
-    v.songs.splice(i,1);
+    const [song]=v.songs.splice(i,1);
     if(here&&i===idx)stop();else if(here&&i<idx)idx--;
+    forgetSong(song);
   }else{
     const j=d.up!==undefined?i-1:i+1;if(j<0||j>=v.songs.length)return;
     [v.songs[i],v.songs[j]]=[v.songs[j],v.songs[i]];
@@ -382,32 +441,29 @@ $('ol').addEventListener('click',e=>{
   save();render();
 });
 
-/* ---------- buttons ---------- */
 $('play').addEventListener('click',toggle);
 $('next').addEventListener('click',()=>step(1));
 $('prev').addEventListener('click',()=>{
-  if(curTime()>3){if(kind==='au')au.currentTime=0;else if(kind==='yt')yt.p.seekTo(0,true);else if(sp.c)sp.c.seek(0)}
+  if(curTime()>3){if(kind==='au')au.currentTime=0;else if(kind==='yt'&&yt.ready)yt.p.seekTo(0,true);else if(sp.c)sp.c.seek(0)}
   else step(-1);
 });
 $('shuf').addEventListener('click',()=>{shuffle=!shuffle;$('shuf').classList.toggle('on',shuffle)});
 $('rep').addEventListener('click',()=>{repeat={off:'all',all:'one',one:'off'}[repeat];$('rep').textContent='Repeat: '+repeat;$('rep').classList.toggle('on',repeat!=='off')});
-$('vol').addEventListener('input',e=>{const v=+e.target.value;au.volume=v/100;if(yt.p&&yt.ready)yt.p.setVolume(v);save()});
+$('vol').addEventListener('input',e=>{const v=+e.target.value;au.volume=v/100;if(yt.p&&yt.ready)yt.p.setVolume(v);persist()});
 $('bar').addEventListener('input',()=>seeking=true);
 $('bar').addEventListener('change',e=>{
   seeking=false;if(!(dur>0))return;const t=e.target.value/1000*dur;
   if(kind==='au')au.currentTime=t;else if(kind==='yt'&&yt.ready)yt.p.seekTo(t,true);else if(kind==='sp'&&sp.c)sp.c.seek(t);
 });
 
-/* ---------- audio file engine ---------- */
 au.addEventListener('play',()=>{if(kind==='au')setPlaying(true)});
 au.addEventListener('pause',()=>{if(kind==='au')setPlaying(false)});
 au.addEventListener('timeupdate',()=>{if(kind==='au')setTime(au.currentTime,au.duration)});
 au.addEventListener('loadedmetadata',()=>{if(kind!=='au')return;setTime(0,au.duration);const s=playing();if(s&&s.bad){s.bad=false;render()}});
 au.addEventListener('ended',()=>{if(kind==='au')onEnded()});
-au.addEventListener('error',()=>{if(kind==='au'&&au.getAttribute('src'))markBad("Can't play this link. It may not be a direct audio file, or the site blocks it.")});
+au.addEventListener('error',()=>{if(kind==='au'&&au.getAttribute('src'))markBad(playing()&&playing().local?"This file couldn't be played.":"Can't play this link. It may not be a direct audio file, or the site blocks it.")});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();toggle()}});
 
-/* ---------- share link ---------- */
 const b64u=bytes=>{let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=str=>{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function pack(obj){
@@ -423,32 +479,53 @@ async function unpack(str){
   }
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-$('shareBtn').addEventListener('click',async()=>{
-  const data=pls.map(p=>({n:p.name,s:p.songs.filter(x=>!x.local).map(x=>[x.url,x.name])}));
+let shareToken=0;
+async function refreshShare(){
+  const token=++shareToken;
+  const onWeb=location.protocol==='http:'||location.protocol==='https:';
+  const data=pls.map(p=>({n:p.name,s:p.songs.filter(x=>!x.local&&x.url&&!String(x.url).startsWith('blob:')).map(x=>[x.url,x.name])}));
   const skipped=pls.reduce((a,p)=>a+p.songs.filter(x=>x.local).length,0);
   const count=data.reduce((a,p)=>a+p.s.length,0);
-  const link=location.origin+location.pathname+'#import='+await pack(data);
-  const box=$('shareBox');box.hidden=false;
-  box.innerHTML=`<div><b>Link ready</b> (${data.length} playlist(s), ${count} song(s))${skipped?`. ${skipped} song(s) added from this computer's files can't be sent.`:''}</div><textarea id="shareTxt" readonly aria-label="Share link"></textarea><div class="row"><button class="pri" type="button" id="cpy">Copy link</button>${navigator.share?'<button class="sec" type="button" id="shr">Share…</button>':''}<button class="sec" type="button" id="cls">Close</button></div><div id="shareMsg" class="hint"></div>`;
-  $('shareTxt').value=link;
-  $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('shareMsg').textContent='Copied. Paste it into WhatsApp, Telegram or email and open it on your phone.'}catch(e){$('shareTxt').select();$('shareMsg').textContent='Copy didn\'t work automatically. The link is selected: copy it yourself.'}};
-  if(navigator.share)$('shr').onclick=()=>navigator.share({title:'My playlists',url:link}).catch(()=>{});
-  $('cls').onclick=()=>{box.hidden=true};
+  let packed;
+  try{packed=await pack(data)}catch(e){return}
+  if(token!==shareToken)return;
+  $('shareTxt').value=(onWeb?location.origin+location.pathname:PUBLIC_PLAYER)+'#import='+packed;
+  const bits=[words(count,'song')+' in the link.'];
+  if(skipped)bits.push(words(skipped,'song')+' from this phone or computer '+(skipped===1?'stays':'stay')+' on this device, so '+(skipped===1?'it is':'they are')+' not in the link.');
+  if(!onWeb)bits.push('This link opens the online player.');
+  $('shareBox').textContent=bits.join(' ');
+}
+$('shareBtn').addEventListener('click',async()=>{
+  clearTimeout(shareTimer);
+  await refreshShare();
+  const link=$('shareTxt').value;
+  try{await navigator.clipboard.writeText(link);$('shareMsg').textContent='Copied. Send it in a message, then open it on the other device.'}
+  catch(e){$('shareTxt').select();$('shareMsg').textContent='Copy did not work automatically. The link is selected: copy it yourself.'}
 });
+if(navigator.share){
+  $('shr').hidden=false;
+  $('shr').addEventListener('click',async()=>{clearTimeout(shareTimer);await refreshShare();navigator.share({title:'My songs',url:$('shareTxt').value}).catch(()=>{})});
+}
 async function checkImport(){
   const m=location.hash.match(/^#import=(.+)$/);if(!m)return;
   let data;
   try{data=await unpack(m[1]);if(!Array.isArray(data))throw 0}
   catch(e){const b=$('imp');b.hidden=false;b.textContent=e&&e.message==='old browser'?'This browser is too old to open this link. Update it, or try Chrome.':'This playlist link is broken or incomplete. Copy the whole link again.';history.replaceState(null,'',location.pathname);return}
   const n=data.reduce((a,p)=>a+(p.s||[]).length,0),b=$('imp');b.hidden=false;
-  b.innerHTML=`<div><b>Load ${data.length} playlist(s) with ${n} song(s) from this link?</b></div><div class="hint">Add new: keeps what's here and adds anything missing. Replace: makes this device match the link exactly.</div><div class="row"><button class="pri" type="button" id="iMerge">Add new</button><button class="sec" type="button" id="iRep">Replace</button><button class="sec" type="button" id="iNo">Cancel</button></div>`;
+  b.innerHTML=`<div><b>This link has ${words(data.length,'playlist')} with ${words(n,'song')}.</b></div><p class="hint">Add them keeps what is already here. Replace makes this device match the link.</p><div class="row"><button class="pri" type="button" id="iMerge">Add them</button><button class="sec" type="button" id="iRep">Replace</button><button class="sec" type="button" id="iNo">Not now</button></div>`;
   const done=t=>{history.replaceState(null,'',location.pathname);b.textContent=t;save();render();setTimeout(()=>{b.hidden=true},5000)};
-  const clean=p=>({id:uid(),name:String(p.n||'Playlist'),songs:(p.s||[]).filter(x=>Array.isArray(x)&&x[0]).map(x=>({url:String(x[0]),name:String(x[1]||nameFrom(String(x[0])))}))});
+  const clean=p=>({id:uid(),name:String(p.n||'Playlist'),songs:(p.s||[]).filter(x=>Array.isArray(x)&&x[0]).map(x=>({url:String(x[0]),name:String(x[1]||nameFrom(String(x[0]))),auto:false}))});
   $('iMerge').onclick=()=>{let added=0;
     data.forEach(d=>{const c=clean(d);let t=pls.find(p=>p.name===c.name);if(!t){pls.push(c);added+=c.songs.length;return}
       c.songs.forEach(s=>{if(!t.songs.some(x=>x.url===s.url)){t.songs.push(s);added++}})});
-    done('Done. '+added+' new song(s) added.')};
-  $('iRep').onclick=()=>{stop();pls=data.map(clean);if(!pls.length)pls=[{id:uid(),name:'My songs',songs:[]}];view=pls[0].id;done('Done. This device now matches the link.')};
+    done(added?words(added,'new song')+' added.':'Nothing new to add.')};
+  $('iRep').onclick=()=>{
+    stop();
+    const gone=pls.flatMap(p=>p.songs);
+    pls=data.map(clean);if(!pls.length)pls=[{id:uid(),name:'My songs',songs:[]}];view=pls[0].id;
+    gone.forEach(forgetSong);
+    done('This device now matches the link.');
+  };
   $('iNo').onclick=()=>{history.replaceState(null,'',location.pathname);b.hidden=true};
 }
 window.addEventListener('hashchange',checkImport);
@@ -459,12 +536,26 @@ $('pasteBtn').addEventListener('click',()=>{
   $('pNo').onclick=()=>{b.hidden=true};
   $('pGo').onclick=()=>{
     const m=$('pasteTxt').value.trim().match(/#import=([A-Za-z0-9_-]+)/);
-    if(!m){b.querySelector('div').innerHTML='<b>That isn\'t a playlist link. Use the link from "Send to phone".</b>';return}
+    if(!m){b.querySelector('div').innerHTML='<b>That is not a playlist link. Copy the one under Your link.</b>';return}
     history.replaceState(null,'',location.pathname+'#import='+m[1]);checkImport();
   };
 });
+async function hydrate(){
+  for(const p of pls){
+    for(const s of p.songs){
+      if(!s.fileId)continue;
+      try{
+        const blob=await idbGet(s.fileId);
+        if(blob){s.url=URL.createObjectURL(blob);s.missing=false}else s.missing=true;
+      }catch(e){s.missing=true}
+    }
+  }
+  render();
+}
 
 render();
+refreshShare();
+hydrate();
 checkImport();
 }
 </script>
